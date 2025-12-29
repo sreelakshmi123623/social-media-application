@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body class="h-screen">
+    <div class="h-screen">
+        <img class="h-[100%] w-[100%] relative" src="./images/catalin-paterau-SCilWHia2w8-unsplash.jpg" alt="">
+        <div class="grid grid-cols-12">
+            <div class="absolute bottom-50 ml-20 col-span-6 text-center">
+                <h2 class=" font-extrabold text-5xl mb-10 ml-50 w-[380px] p-4 opacity-80"><strong>TravelGram<i
+                            class="fa-solid fa-earth-americas text-black"></i></strong></h2>
+                <p class="text-lg text-black mb-60 ml-50">Share your travel experiences with the world!</p>
+            </div>
+            <div
+                class="absolute bottom-1 mb-20 ml-200 col-span-6 text-center min-h-[80%] w-[30%]  bg-white rounded-lg  opacity-60">
+                <h2 class=" font-extrabold text-center w-[100%] text-3xl p-3 text-black"><strong>Login</strong></h2>
+                <form class="flex flex-col p-5" action="">
+                    <h4 class="text-left mb-5">Username:</h4>
+                    <input class="mb-5 p-1 border-1 rounded-lg" type="text" placeholder="Enter username">
+                    <h4 class="text-left mb-5">Password:</h4>
+                    <input class="mb-5 p-1 border-1 rounded-lg" type="password" placeholder="Enter password">
+                    <h4 class="text-left mb-5">Email:</h4>
+                    <input class="mb-5 p-1 border-1 rounded-lg" type="email" placeholder="Enter email">
+                    <div class="mb-6">
+                        <div id="gid-button" class="w-100 border-1 rounded-sm mt-7 mb-5 mx-auto"></div>
+                    </div>
+                    
+                    <a href="./profilePage.html">
+                        <div
+                            class="bg-blue-900 text-white w-100 ml-2 p-2 mt-2 rounded-lg text-center hover:bg-blue-700">
+                            Login
+                        </div>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    // Replace with your Web application Client ID from Google Cloud Console
+    const CLIENT_ID = 'YOUR_CLIENT_ID.apps.googleusercontent.com';
+
+    function parseJwt(token) {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+    }
+
+    function handleCredentialResponse(response) {
+        const payload = parseJwt(response.credential);
+        console.log('Google ID token payload:', payload);
+
+        // Recommended: send ID token to backend for verification and session creation
+        fetch('/auth/google', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id_token: response.credential })
+        })
+            .then(res => res.json())
+            .then(data => {
+                console.log('Server response:', data);
+            })
+            .catch(err => console.error('Auth error', err));
+    }
+
+    window.onload = () => {
+        google.accounts.id.initialize({
+            client_id: CLIENT_ID,
+            callback: handleCredentialResponse
+        });
+        google.accounts.id.renderButton(
+            document.getElementById('gid-button'),
+            { theme: 'outline', size: 'large' }
+        );
+    };
+</script>
+
+</html>

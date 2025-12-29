@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+    <nav class="relative bg-gray-800">
+        <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+            <div class="relative flex h-16 items-center justify-between">
+
+                <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+                    <div class="flex shrink-0 items-center">
+                    </div>
+                    <div class="hidden sm:ml-6 sm:block">
+                        <div class="flex space-x-4">
+                            <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
+                            <a href="#" aria-current="page"
+                                class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Messages</a>
+                            <a href="#"
+                                class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Saved</a>
+                            <a href="./postListingPage.html
+                          " class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">posts</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+                    <a href="./notification.html">
+                        <button type="button"
+                            class="relative rounded-full p-1 text-gray-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
+                            <span class="absolute -inset-1.5"></span>
+                            <span class="sr-only">View notifications</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                data-slot="icon" aria-hidden="true" class="size-6">
+                                <path
+                                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+
+                        </button></a>
+
+                    <!-- Profile dropdown -->
+                    <a href="./profilePage.html"><el-dropdown class="relative ml-3">
+                            <button
+                                class="relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                                <span class="absolute -inset-1.5"></span>
+                                <span class="sr-only">Open user menu</span>
+                                <img src="./images/sasha-matveeva-zJfoWvDALNk-unsplash (1).jpg" alt=""
+                                    class="size-10 mb-5 ml-4 mr-4 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10" />
+                            </button>
+
+                            <el-menu anchor="bottom end" popover
+                                class="w-48 origin-top-right rounded-md bg-white py-1 shadow-lg outline outline-black/5 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
+                                <a href="./profilePage.html"
+                                    class="block px-4 py-2 text-sm text-gray-300  font-medium rounded-md hover:bg-white/5 hover:text-white">Your
+                                    profile</a>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-300  font-medium rounded-md hover:bg-white/5 hover:text-white">Settings</a>
+                                <a href="./login.html"
+                                    class="block px-4 py-2 text-sm text-gray-300  font-medium rounded-md hover:bg-white/5 hover:text-white">Sign
+                                    out</a>
+                            </el-menu>
+                        </el-dropdown></a>
+
+                </div>
+            </div>
+        </div>
+
+    </nav>
+    <div class="relative">
+        <img class="h-100 w-[100%] " src="./images/aiden-craver-T-Gra3GFD8w-unsplash.jpg" alt="">
+
+        <div class=" absolute left-156 transform -translate-y-40  w-100 h-80 ">
+            <img class="h-60 w-60 rounded-full border-6 border-gray-800"
+                src="./images/sasha-matveeva-zJfoWvDALNk-unsplash (1).jpg" alt="">
+            <h2 class="ml-11 mt-4 text-4xl font-extrabold text-gray-900">John Doe</h2>
+            <h4 class="ml-18 mt-4 text-3xl text-gray-800 font-bold">23 Posts</h4>
+        </div>
+    </div>
+    <div class="mt-50 ml-80 mr-80 mb-10 p-6 bg-white rounded-lg shadow-md">
+        <img class="h-120 w-150 bg-blue-700 ml-28 shadow-xl" src="./images/olena-zolotukhina-5vdB_8E0Rxc-unsplash.jpg"
+            alt="">
+        <i class="fa-regular fa-message ml-156 mt-2 mr-4 mb-4"></i><i class="fa-solid fa-heart fill-red-500 "></i>
+        <span>2.56k</span>
+        <p class="indent-8">As I stood at the edge of the tranquil lake, the crystal-clear waters reflected the vibrant
+            hues of the surrounding landscape, creating a breathtaking spectacle. The gentle lapping of the waves
+            against the shore was soothing, and the warm sunlight dancing on the ripples added to the serene ambiance. I
+            breathed in deeply, feeling the freshness of the air and the misty spray on my skin. The silence was almost
+            palpable, broken only by the occasional call of a bird or the rustle of leaves in the breeze. As I gazed out
+            at the vast expanse of water, I felt a sense of calm wash over me, my worries and cares dissipating like the
+            ripples on the lake's surface. The world seemed to slow down, and all that mattered was the present moment,
+            lost in the beauty of nature's splendor. 🌊</p>
+        <div class="text-gray-500 text-xs mt-4">50 minute ago</div>
+
+    </div>
+    <div class="mt-50 ml-80 mr-80 mb-10 p-6 bg-white rounded-lg shadow-md">
+        <img class="h-120 w-150 bg-blue-700 ml-28 shadow-xl" src="./images/bernhard-3bqjMxLYpnQ-unsplash.jpg" alt="">
+        <i class="fa-regular fa-message ml-156 mt-2 mr-4 mb-4"></i><i class="fa-solid fa-heart fill-red-500 "></i>
+        <span>2k</span>
+        <p class="indent-8">The ancient ruins stood before me, their weathered stones telling tales of a bygone era.
+            I wandered through the crumbling corridors, feeling the weight of history beneath my feet. The worn
+            pathways, once trodden by kings and queens, were now bathed in golden sunlight, casting long shadows that
+            danced with every step. I ran my fingers over intricate carvings, worn smooth by time, and imagined the
+            hands that crafted them centuries ago. The air was thick with the scent of aged wood and old secrets, and I
+            felt a thrill of connection to the people who once called this place home. As I sat amidst the ruins, the
+            silence was almost deafening, punctuated only by the distant chirping of birds, and I felt the world slow
+            down, lost in the whispers of the past. 🏯✨ </p>
+        <div class="text-gray-500 text-xs mt-4">2 days ago</div>
+
+    </div>
+    <div class="mt-50 ml-80 mr-80 mb-10 p-6 bg-white rounded-lg shadow-md">
+        <img class="h-120 w-150 bg-blue-700 ml-28 shadow-xl" src="./images/danka-peter-tvicgTdh7Fg-unsplash.jpg" alt="">
+        <i class="fa-regular fa-message ml-156 mt-2 mr-4 mb-4"></i><i class="fa-solid fa-heart fill-red-500 "></i>
+        <span>5k</span>
+        <p class="indent-8">There's something about being in nature that just gets me, you know? I mean, I love the
+            hustle and bustle of city life, but give me a mountain, a forest, or a lake any day, and I'm in my element.
+            The way the light filters through the trees, casting dusk-like shadows on the ground, the sound of birds
+            singing their sweet melodies, the smell of fresh earth and wildflowers... it's like my soul is singing
+            along. 🌿✨ I feel so alive, so connected to the world around me. And the best part? There's always somewhere
+            new to explore, somewhere new to discover. Whether it's a hidden waterfall, a secluded beach, or a mountain
+            peak that touches the sky, I'm there. 🚶‍♀️🌍 Give me a backpack, a map, and a sense of adventure, and I'm
+            set for life. What's your favorite nature escape? </p>
+        <div class="text-gray-500 text-xs mt-4">3 days ago</div>
+
+    </div>
+</body>
+
+</html>

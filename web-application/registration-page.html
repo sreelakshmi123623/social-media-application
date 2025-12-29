@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="h-screen">
+    <div class="relative">
+        <img class="w-[100%] min-h-screen" src="./images/david-becker-si42tfL3wtA-unsplash.jpg" alt="">
+
+        <div class="absolute bg-white  w-120 h-170 left-120 bottom-60 p-10 rounded-lg opacity-70">
+            <h3 class="text text-center text-black font-extrabold text-3xl">Register</h3>
+            <form action="">
+                <h4 class="mt-4">Name:</h4>
+                <input class="bg-white mt-4 w-100 rounded-lg p-2 border-1" type="text" placeholder="Enter your name">
+                <h4 class="mt-4">Email:</h4>
+                <input class="bg-white mt-4 w-100 rounded-lg p-2 border-1" type="text"
+                    placeholder="Enter your email">
+                <h4 class="mt-4">Password:</h4>
+                <input class="bg-white mt-4 w-100 rounded-lg p-2 border-1" type="password"
+                    placeholder="Enter your password">
+                <h4 class="mt-4 text-black">Confirm Password:</h4>
+                <input type="password" class="bg-white mt-4 w-100 rounded-lg p-2 border-1"
+                    placeholder="Confirm your password">
+                <h4 class="mt-4 ">Gender:</h4>
+                <select class="bg-white mt-4 w-100 rounded-lg p-2 border-1">
+                    <option value="" disabled selected>Select your gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <a href="./login.html">
+                    <div class="bg-blue-900 text-white w-100 p-2 mt-10 rounded-lg text-center hover:bg-blue-700">Register </div>
+                </a>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
